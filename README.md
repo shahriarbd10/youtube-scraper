@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YouTube Scrapper Starter (Next.js)
 
-## Getting Started
+This project is a Next.js App Router starter that searches YouTube videos through a secure server API route.
 
-First, run the development server:
+## Project Files
+
+- `src/app/page.tsx`: Client UI for searching and showing results.
+- `src/app/api/youtube/search/route.ts`: Server route that calls YouTube Data API v3.
+- `.env.local.example`: Environment variable template.
+
+## Local Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create your local env file:
+
+```bash
+cp .env.local.example .env.local
+```
+
+3. Add your key in `.env.local`:
+
+```env
+YOUTUBE_API_KEY=your_youtube_data_api_v3_key_here
+```
+
+4. Run the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Google Cloud / YouTube API Setup (Step-by-Step)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Go to Google Cloud Console: https://console.cloud.google.com/
+2. Create a new project (or choose an existing one).
+3. Open APIs & Services -> Library.
+4. Search for **YouTube Data API v3** and click **Enable**.
+5. Go to APIs & Services -> Credentials.
+6. Click **Create Credentials** -> **API key**.
+7. Copy the key and add it to `.env.local` as `YOUTUBE_API_KEY`.
+8. Restrict the key:
+	 - API restrictions -> Restrict key -> select **YouTube Data API v3**.
+	 - Application restrictions:
+		 - Local dev: None (quickest for testing).
+		 - Production web app: HTTP referrers and add your domain.
+9. Save changes and restart the Next.js dev server.
 
-## Learn More
+## API Endpoint
 
-To learn more about Next.js, take a look at the following resources:
+Use this local endpoint from your browser or app:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`/api/youtube/search?q=nextjs&maxResults=10`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The server route keeps your API key out of the browser.
